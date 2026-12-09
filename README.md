@@ -1,6 +1,6 @@
 # EasyCLIProxyAPI Sync for Omarchy
 
-An Omarchy service and optional bar widget that make **Omarchy Current** the selected custom theme in EasyCLIProxyAPI. The theme follows the active Omarchy palette, light/dark mode and current wallpaper.
+An Omarchy bar widget and theme-set integration that make **Omarchy Current** the selected custom theme in EasyCLIProxyAPI. The theme follows the active Omarchy palette, light/dark mode and current wallpaper.
 
 ## What it does
 
@@ -30,13 +30,13 @@ Review the source first. Omarchy plugins run unsandboxed as your user.
 omarchy plugin add https://github.com/dvogeldev/omarchy-easycliproxyapi-sync.git --enable
 ```
 
-Enabling the service runs `install.sh`, generates the theme and selects **Omarchy Current**. To add the optional status button to the bar:
+The enabled bar widget provides status and manual synchronization. Run the installer once to generate the theme, select **Omarchy Current**, and activate the persistent theme and wallpaper hooks:
 
 ```bash
-omarchy bar put dvogeldev.easycliproxyapi-sync --section right
+~/.config/omarchy/plugins/dvogeldev.easycliproxyapi-sync/install.sh
 ```
 
-The button opens a status popup. Right-click it or use **Sync and select theme** to synchronize manually.
+The button opens a status popup. Right-click it or use **Sync and select theme** to synchronize manually. The manifest also declares an optional QML service for IPC; the bar widget does not depend on that service being enabled separately.
 
 For a local checkout:
 

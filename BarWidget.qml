@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell.Io
 import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
@@ -8,10 +9,36 @@ BarWidget {
   moduleName: "dvogeldev.easycliproxyapi-sync"
 
   property bool popupOpen: false
-  readonly property var syncService: bar?.shell?.serviceFor("dvogeldev.easycliproxyapi-sync")
-  readonly property bool ready: syncService?.ready ?? false
-  readonly property bool busy: syncService?.busy ?? false
-  readonly property string syncStatus: syncService?.status ?? "Service unavailable"
+  readonly property var syncService: null
+  property bool ready: false
+  property bool busy: false
+  property string syncStatus: "Ready to sync"
+  readonly property string pluginDir: Qt.resolvedUrl(".").toString().replace(/^file:\/\//, "").replace(/\/$/, "")
+
+  function synchronize() {
+    if (busy) return
+    busy = true
+    syncStatus = "Synchronizing"
+    syncProcess.command = ["bash", pluginDir + "/install.sh"]
+    syncProcess.running = true
+  }
+
+  Process {
+    id: syncProcess
+    stdout: StdioCollector {
+      waitForEnd: true
+      onStreamFinished: if (text.trim() !== "") root.syncStatus = text.trim().split("\n").slice(-1)[0]
+    }
+    stderr: StdioCollector {
+      waitForEnd: true
+      onStreamFinished: if (text.trim() !== "") root.syncStatus = text.trim().split("\n").slice(-1)[0]
+    }
+    onExited: function(exitCode) {
+      root.busy = false
+      root.ready = exitCode === 0
+      root.syncStatus = exitCode === 0 ? "Omarchy Current selected" : "Sync failed"
+    }
+  }
 
   function close() { popupOpen = false }
 
@@ -27,7 +54,7 @@ BarWidget {
     text: "󰏘"
     tooltipText: strings.t("tooltip")
     onPressed: function(mouseButton) {
-      if (mouseButton === Qt.RightButton) root.syncService?.synchronize()
+      if (mouseButton === Qt.RightButton) root.synchronize()
       else root.popupOpen = !root.popupOpen
     }
   }
@@ -76,7 +103,7 @@ BarWidget {
         text: root.busy ? strings.t("syncing") : strings.t("syncNow")
         foreground: root.bar?.foreground ?? Commons.Color.foreground
         enabled: !root.busy
-        onClicked: root.syncService?.synchronize()
+        onClicked: root.synchronize()
       }
       Button {
         text: strings.t("openApp")
