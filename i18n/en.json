@@ -1,0 +1,8 @@
+{
+  "tooltip": "EasyCLIProxyAPI follows Omarchy. Click for status; right-click to sync.",
+  "title": "EasyCLIProxyAPI Sync",
+  "reloadHint": "After syncing, use Reload in EasyCLIProxyAPI's theme selector. The Omarchy Current theme is selected automatically.",
+  "syncNow": "Sync and select theme",
+  "syncing": "Synchronizing…",
+  "openApp": "Open EasyCLIProxyAPI"
+}

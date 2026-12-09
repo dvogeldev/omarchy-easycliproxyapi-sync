@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Installed as an Omarchy theme-set hook. No application settings are changed.
+set -euo pipefail
+export OMARCHY_THEME_NAME="${1:-current}"
+exec python3 "$HOME/.config/omarchy/lib/easycliproxyapi-omarchy-sync.py"

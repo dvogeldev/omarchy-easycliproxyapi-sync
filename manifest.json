@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "dvogeldev.easycliproxyapi-sync",
+  "name": "EasyCLIProxyAPI Sync",
+  "version": "1.0.0",
+  "author": "David Vogel",
+  "license": "MIT",
+  "description": "Generates an EasyCLIProxyAPI custom theme from the active Omarchy palette and wallpaper.",
+  "kinds": ["service", "bar-widget"],
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "EasyCLIProxyAPI Sync",
+    "description": "Shows and synchronizes the Omarchy-generated EasyCLIProxyAPI theme.",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

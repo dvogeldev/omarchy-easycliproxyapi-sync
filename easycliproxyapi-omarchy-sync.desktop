@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=EasyCLIProxyAPI Omarchy wallpaper sync
+Comment=Keep the generated EasyCLIProxyAPI theme wallpaper aligned with Omarchy
+Exec=/usr/bin/python3 /home/david/.config/omarchy/lib/easycliproxyapi-omarchy-watch.py
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
